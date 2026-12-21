@@ -65,9 +65,13 @@ done
 mkdir -p ~/.config/bat
 ln -s -f "$DOTFILES/bat/config" ~/.config/bat/config
 
-# fish — symlink only config.fish (fish writes its own state into ~/.config/fish)
-mkdir -p ~/.config/fish
+# fish — symlink config.fish and each function file individually (fish writes
+# its own state into ~/.config/fish, so the directories stay real).
+mkdir -p ~/.config/fish/functions
 ln -s -f "$DOTFILES/fish/config.fish" ~/.config/fish/config.fish
+for f in "$DOTFILES"/fish/functions/*.fish; do
+  [ -e "$f" ] && ln -s -f "$f" ~/.config/fish/functions/
+done
 
 # nushell — config dir differs by OS (macOS: Library/Application Support;
 # Linux: ~/.config), so ask nu where it wants its files. Symlink individual

@@ -50,3 +50,4 @@ if status is-interactive
     # it to `bind up` on the fly. No-op once atuin fixes it upstream.
     command -q atuin && atuin init fish | string replace -ra -- ' -k (\S+)' ' $1' | source
 end
+

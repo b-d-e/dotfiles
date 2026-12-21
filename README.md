@@ -103,3 +103,23 @@ Claude Code, Codex and Antigravity (`agy`) share one global instruction file,
 `AGENTS.md`, from the [`agents`](https://github.com/b-d-e/agents) submodule (see
 Installation above). Agents log one-line progress notes with `agent-note`;
 setting up a host's notes log is described in that repo's README.
+
+### Neovim
+
+[AstroNvim](https://astronvim.com) v4 (`nvim/`, symlinked to `~/.config/nvim`);
+plugins are pinned in `nvim/lazy-lock.json`.
+
+**Markdown preview** — [`peek.nvim`](https://github.com/toppair/peek.nvim) renders
+the current buffer live (KaTeX + mermaid) in a webview window: `<Leader>mp` toggles
+it, or `:PeekOpen` / `:PeekClose`. Needs `deno` (Brewfile); lazy builds the preview
+app on install.
+
+On macOS the preview opens centred and takes focus, so `nvim/scripts/peek-tile.js`
+tiles the terminal and the preview as halves of the current screen and hands focus
+back, putting the terminal where it was on close. It drives the accessibility API,
+so the terminal needs Accessibility permission (System Settings → Privacy &
+Security → Accessibility). Note these are tiled windows on the desktop, not a
+native fullscreen Split View — macOS exposes no API for pairing two windows into
+one fullscreen Space, so a fullscreen terminal drops out of fullscreen while the
+preview is up and returns to it afterwards. Tweak the `tile` table at the top of
+`nvim/lua/plugins/peek.lua` to change the split ratio or turn the behaviour off.
