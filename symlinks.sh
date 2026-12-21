@@ -9,15 +9,25 @@ ln -s -f "$DOTFILES/homebrew/Brewfile.linux" ~/Brewfile.linux
 ln -s -f "$DOTFILES/git/.gitconfig" ~/.gitconfig
 ln -s -f "$DOTFILES/tmux/.tmux.conf" ~/.tmux.conf
 
-# Claude Code config (the CLAUDE.md submodule -> ~/.claude/). CLAUDE.md is the
-# global memory; settings.json carries the SessionStart hook that pulls this
-# submodule each launch so both stay current with the remote.
-if [ -f "$DOTFILES/claude/CLAUDE.md" ]; then
-  mkdir -p ~/.claude
-  ln -s -f "$DOTFILES/claude/CLAUDE.md" ~/.claude/CLAUDE.md
-  ln -s -f "$DOTFILES/claude/settings.json" ~/.claude/settings.json
+# Agent config (the agents submodule). AGENTS.md is the global instruction file
+# shared by Claude Code, Codex and Antigravity (agy); settings.json carries
+# Claude's SessionStart hook, which pulls this submodule each launch so all three
+# stay current with the remote. bin/agent-note is the agents' shared progress log.
+# A pre-existing real file (not a symlink) is moved aside to *.bak, not clobbered.
+link_keep() {  # link_keep SRC DEST
+  if [ -e "$2" ] && [ ! -L "$2" ]; then mv "$2" "$2.bak" && echo "Moved existing $2 to $2.bak"; fi
+  ln -s -f "$1" "$2"
+}
+if [ -f "$DOTFILES/agents/AGENTS.md" ]; then
+  CODEX_DIR="${CODEX_HOME:-$HOME/.codex}"
+  mkdir -p ~/.claude "$CODEX_DIR" ~/.gemini ~/.local/bin
+  link_keep "$DOTFILES/agents/AGENTS.md" ~/.claude/CLAUDE.md
+  link_keep "$DOTFILES/agents/settings.json" ~/.claude/settings.json
+  link_keep "$DOTFILES/agents/AGENTS.md" "$CODEX_DIR/AGENTS.md"
+  link_keep "$DOTFILES/agents/AGENTS.md" ~/.gemini/AGENTS.md
+  link_keep "$DOTFILES/agents/bin/agent-note" ~/.local/bin/agent-note
 else
-  echo "claude/ submodule not populated; run 'git submodule update --init' then re-run."
+  echo "agents/ submodule not populated; run 'git submodule update --init' then re-run."
 fi
 
 # nvitop wrapper (keeps the MEM/UTL bar column in narrow panes; see nvitop/nvitop).

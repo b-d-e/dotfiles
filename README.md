@@ -21,9 +21,10 @@ git clone --recursive git@github.com:b-d-e/dotfiles.git ~/.dotfiles && cd .dotfi
 
 You may be asked to enter your password several times.
 
-The `--recursive` clone pulls in (over SSH) the [`CLAUDE.md`](https://github.com/b-d-e/CLAUDE.md)
-submodule (global Claude Code memory), which `symlinks.sh` links to
-`~/.claude/CLAUDE.md`.
+The `--recursive` clone pulls in (over SSH) the [`agents`](https://github.com/b-d-e/agents)
+submodule: global agent instructions (`AGENTS.md`), which `symlinks.sh` links to
+`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` and `~/.gemini/AGENTS.md`, plus
+`agent-note` in `~/.local/bin`.
 
 #### __without__ sudo (shared clusters, managed hosts)
 
@@ -98,5 +99,7 @@ Skip the install with `DOTFILES_SKIP_CODEX=1`, or relocate it with
 `CODEX_INSTALL_DIR`. A `codex` already installed by brew/npm is left alone —
 remove it if you'd rather have one copy, since `PATH` order decides which runs.
 
-Claude Code's global memory comes from the [`CLAUDE.md`](https://github.com/b-d-e/CLAUDE.md)
-submodule, symlinked to `~/.claude/CLAUDE.md` (see Installation above).
+Claude Code, Codex and Antigravity (`agy`) share one global instruction file,
+`AGENTS.md`, from the [`agents`](https://github.com/b-d-e/agents) submodule (see
+Installation above). Agents log one-line progress notes with `agent-note`;
+setting up a host's notes log is described in that repo's README.
