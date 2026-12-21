@@ -38,7 +38,17 @@ if status is-interactive
         alias la "eza -la --icons --git --group-directories-first"
         alias lt "eza --tree --level=2 --icons"
     end
-    alias codex "codex --approve-for-me"
+    # Agent CLIs: background, rate-limited sync of agent config + notes, then the tool.
+    function _agents_sync
+        command -q agents-sync; and command agents-sync </dev/null >/dev/null 2>&1 &
+        disown 2>/dev/null
+    end
+    function codex --wraps codex
+        _agents_sync; command codex --approve-for-me $argv
+    end
+    function agy --wraps agy
+        _agents_sync; command agy $argv
+    end
     command -q bat && alias cat bat
 
     # Shell integrations (only if the tool is installed).
