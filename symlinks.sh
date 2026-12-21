@@ -10,9 +10,10 @@ ln -s -f "$DOTFILES/git/.gitconfig" ~/.gitconfig
 ln -s -f "$DOTFILES/tmux/.tmux.conf" ~/.tmux.conf
 
 # Agent config (the agents submodule). AGENTS.md is the global instruction file
-# shared by Claude Code, Codex and Antigravity (agy); settings.json carries
-# Claude's SessionStart hook, which pulls this submodule each launch so all three
-# stay current with the remote. bin/agent-note is the agents' shared progress log.
+# shared by Claude Code, Codex and Antigravity (agy). Claude's settings.json is
+# merged into a real local file (shared defaults + managed hooks; see
+# agents/bin/sync-claude-settings); its SessionStart hook pulls this submodule
+# each launch so all three stay current with the remote. bin/agent-note is the agents' shared progress log.
 # A pre-existing real file (not a symlink) is moved aside to *.bak, not clobbered.
 link_keep() {  # link_keep SRC DEST
   if [ -e "$2" ] && [ ! -L "$2" ]; then mv "$2" "$2.bak" && echo "Moved existing $2 to $2.bak"; fi
@@ -22,7 +23,8 @@ if [ -f "$DOTFILES/agents/AGENTS.md" ]; then
   CODEX_DIR="${CODEX_HOME:-$HOME/.codex}"
   mkdir -p ~/.claude "$CODEX_DIR" ~/.gemini ~/.local/bin
   link_keep "$DOTFILES/agents/AGENTS.md" ~/.claude/CLAUDE.md
-  link_keep "$DOTFILES/agents/settings.json" ~/.claude/settings.json
+  # settings.json is merged, not linked: Claude writes machine-local state into it.
+  python3 "$DOTFILES/agents/bin/sync-claude-settings" || echo "Warning: Claude settings merge failed."
   link_keep "$DOTFILES/agents/AGENTS.md" "$CODEX_DIR/AGENTS.md"
   link_keep "$DOTFILES/agents/AGENTS.md" ~/.gemini/AGENTS.md
   link_keep "$DOTFILES/agents/bin/agent-note" ~/.local/bin/agent-note
