@@ -218,11 +218,11 @@ echo "Installing the OpenAI Codex CLI..."
 bash ~/.dotfiles/utils/install-codex.sh \
   || echo "Warning: Codex CLI setup failed; continuing."
 
-# Ensure git submodules are present (e.g. the CLAUDE.md global-memory repo).
+# Ensure git submodules are present (e.g. the agents repo: AGENTS.md + agent-note).
 # No-op if already initialised or if cloned with --recursive.
 echo "Initialising git submodules..."
 git -C ~/.dotfiles submodule update --init --recursive || \
-  echo "Warning: submodule init failed; ~/.claude/CLAUDE.md may be missing."
+  echo "Warning: submodule init failed; agent instructions (AGENTS.md) may be missing."
 
 # symlinks
 echo "Creating symlinks..."
