@@ -139,7 +139,12 @@ if command -v eza >/dev/null; then
   alias lt="eza --tree --level=2 --icons"
 fi
 command -v bat >/dev/null && alias cat="bat"
-alias codex="codex --approve-for-me"
+# Agent CLIs: kick off a background, rate-limited sync of agent config + notes
+# (agents/bin/agents-sync), then run the tool. Claude does this via its SessionStart hook.
+_agents_sync() { command -v agents-sync >/dev/null 2>&1 && (agents-sync >/dev/null 2>&1 &); }
+unalias codex agy 2>/dev/null
+codex() { _agents_sync; command codex --approve-for-me "$@"; }
+agy() { _agents_sync; command agy "$@"; }
 
 # zoxide: smarter `cd` (adds `z` / `zi`).
 command -v zoxide >/dev/null && eval "$(zoxide init zsh)"

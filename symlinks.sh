@@ -28,6 +28,7 @@ if [ -f "$DOTFILES/agents/AGENTS.md" ]; then
   link_keep "$DOTFILES/agents/AGENTS.md" "$CODEX_DIR/AGENTS.md"
   link_keep "$DOTFILES/agents/AGENTS.md" ~/.gemini/AGENTS.md
   link_keep "$DOTFILES/agents/bin/agent-note" ~/.local/bin/agent-note
+  link_keep "$DOTFILES/agents/bin/agents-sync" ~/.local/bin/agents-sync
 else
   echo "agents/ submodule not populated; run 'git submodule update --init' then re-run."
 fi
